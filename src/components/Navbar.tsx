@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, PERSONAL_INFO } from "@/data/portfolio";
@@ -72,24 +72,47 @@ export function Navbar() {
       if (e.key === "Escape") setMobileOpen(false);
     };
 
-    const handlePointerDown = (e: MouseEvent) => {
+    const handlePointerDown = (e: PointerEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setMobileOpen(false);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
   }, [mobileOpen]);
 
-  const handleLinkClick = (id: string) => {
+  const handleLinkClick = (
+    e: ReactMouseEvent<HTMLAnchorElement>,
+    id: string,
+  ) => {
+    e.preventDefault();
+    const wasOpen = mobileOpen;
     setActiveId(id);
     setMobileOpen(false);
+
+    // On phones the dropdown is collapsing at this moment. Wait for it to
+    // finish, then scroll explicitly instead of relying on the browser's
+    // native #anchor jump, which gets interrupted by the layout change.
+    window.setTimeout(
+      () => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const headerHeight = headerRef.current?.offsetHeight ?? 64;
+        const top =
+          id === "home"
+            ? 0
+            : el.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top, behavior: "smooth" });
+        window.history.replaceState(null, "", `#${id}`);
+      },
+      wasOpen ? 260 : 0,
+    );
   };
 
   return (
@@ -107,7 +130,7 @@ export function Navbar() {
       >
         <a
           href="#home"
-          onClick={() => handleLinkClick("home")}
+          onClick={(e) => handleLinkClick(e, "home")}
           className="group inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8686AC] rounded-lg"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#505081] to-[#272757] border border-[#8686AC]/50 font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-wider text-[#F4F5FB] shadow-[0_0_20px_rgba(80,80,129,0.45)] transition-transform duration-200 group-hover:scale-105">
@@ -126,7 +149,7 @@ export function Navbar() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  onClick={() => handleLinkClick(item.id)}
+                  onClick={(e) => handleLinkClick(e, item.id)}
                   aria-current={isActive ? "page" : undefined}
                   className={`relative block rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8686AC] ${
                     isActive
@@ -151,7 +174,7 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <a
             href="#contact"
-            onClick={() => handleLinkClick("contact")}
+            onClick={(e) => handleLinkClick(e, "contact")}
             className="rounded-xl border border-[#8686AC]/50 bg-[#272757]/80 px-4 py-2 text-xs font-semibold tracking-wide text-[#F4F5FB] transition-all duration-200 hover:border-[#8686AC] hover:bg-[#505081]/70 hover:shadow-[0_0_22px_rgba(134,134,172,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8686AC]"
           >
             Let&apos;s Connect
@@ -196,7 +219,7 @@ export function Navbar() {
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      onClick={() => handleLinkClick(item.id)}
+                      onClick={(e) => handleLinkClick(e, item.id)}
                       aria-current={isActive ? "page" : undefined}
                       className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                         isActive
