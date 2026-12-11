@@ -153,16 +153,16 @@ export function Projects() {
                     </div>
                   ) : (
                     <div className="p-4 sm:p-5 min-h-[170px] flex flex-col justify-between">
-                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#505081]/35">
-                        <div className="flex items-center gap-1.5">
-                          <span className="h-2.5 w-2.5 rounded-full bg-[#505081]" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-[#8686AC]/70" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-[#8686AC]/40" />
-                          <span className="ml-2 font-[family-name:var(--font-jetbrains-mono)] text-[11px] text-[#8686AC] truncate">
+                     <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#505081]/35">
+                        <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#505081]" />
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#8686AC]/70" />
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#8686AC]/40" />
+                          <span className="ml-2 min-w-0 truncate font-[family-name:var(--font-jetbrains-mono)] text-[11px] text-[#8686AC]">
                             {project.previewCodeTitle}
                           </span>
                         </div>
-                        <span className="rounded-md bg-[#272757] px-2 py-0.5 text-[10px] font-medium text-[#C8C9E2] shrink-0">
+                        <span className="max-w-[45%] shrink-0 truncate rounded-md bg-[#272757] px-2 py-0.5 text-[10px] font-medium text-[#C8C9E2]">
                           {project.fileCountLabel}
                         </span>
                       </div>
