@@ -1,4 +1,4 @@
-# Developer Portfolio — Tanbin Ahamed Bhuyan
+# Portfolio — Tanbin Ahamed Bhuyan
 
 Modern, dark-themed developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Lucide React**, and **Framer Motion** using the **Blue Eclipse** color palette (`#0F0E47`, `#272757`, `#505081`, `#8686AC`).
 
