@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --font-inter: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-space-grotesk: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --color-eclipse-primary: #0F0E47;
+  --color-eclipse-secondary: #272757;
+  --color-eclipse-accent: #505081;
+  --color-eclipse-muted: #8686AC;
+  --color-eclipse-deep: #090830;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0F0E47;
+  color: #F4F5FB;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #0F0E47;
+  color: #F4F5FB;
+  overflow-x: clip;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Custom Blue Eclipse Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0E47;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272757;
+  border-radius: 9999px;
+  border: 2px solid #0F0E47;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #505081;
+}
+
+/* Subtle architectural dot/grid backdrop */
+.bg-eclipse-grid {
+  background-image:
+    linear-gradient(to right, rgba(134, 134, 172, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(134, 134, 172, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glassmorphism surface */
+.glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(39, 39, 87, 0.62) 0%,
+    rgba(15, 14, 71, 0.78) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(80, 80, 129, 0.45);
+}
+
+.glass-surface-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.glass-surface-hover:hover {
+  border-color: rgba(134, 134, 172, 0.75);
+  box-shadow: 0 12px 36px -10px rgba(80, 80, 129, 0.45),
+    0 0 24px -6px rgba(134, 134, 172, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
